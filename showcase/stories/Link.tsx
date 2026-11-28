@@ -33,4 +33,17 @@ export const stories: StoryFile["stories"] = [
   { name: "Без адреса — действие", render: () => <ShowMore /> },
   { name: "Внутри карточки-ссылки: preventDefault", render: () => <InCard /> },
   { name: "Выключенная", render: () => <Text>Отчёт за октябрь <Link href="#/c/Link" disabled>скачать</Link></Text> },
+  { name: "Ссылка-блок: строка ленты", render: () => (
+    <Stack gap="2">
+      {["Anthropic выпустила новую модель", "Antigravity списывает квоту в 4 раза быстрее на кастомных агентах"].map((t) => (
+        <Link key={t} href="https://example.com" external tone="muted" block>
+          <Stack as="span" gap="1">
+            <Text>{t}</Text>
+            <Text variant="caption" tone="muted">@author · сегодня 20:44</Text>
+            <Text variant="caption" tone="muted">Как применить: короткое пояснение в две строки, без подчёркивания при наведении.</Text>
+          </Stack>
+        </Link>
+      ))}
+    </Stack>
+  ) },
 ];
