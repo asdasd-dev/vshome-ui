@@ -5,7 +5,7 @@
 .vs-segment--soft { border-color: transparent; border-radius: var(--vs-radius-pill); padding: var(--vs-space-1); gap: var(--vs-space-1); background: var(--vs-segment-soft-bg, var(--vs-surface-2)); }
 .vs-segment--soft button { color: var(--vs-segment-soft-fg, var(--vs-muted)); }
 .vs-segment--soft button { border-radius: var(--vs-radius-pill); padding: var(--vs-space-2) var(--vs-space-5); font-weight: var(--vs-weight-medium); }
-.vs-segment--soft button[aria-pressed="true"] { background: var(--vs-segment-soft-active-bg, var(--vs-accent-soft)); color: var(--vs-segment-soft-active-fg, var(--vs-ink)); font-weight: var(--vs-weight-semibold); }
+.vs-segment--soft button[aria-pressed="true"] { background: var(--vs-segment-soft-active-bg, var(--vs-accent-soft)); color: var(--vs-segment-soft-active-fg, var(--vs-ink)); }
 .vs-kiosk { --vs-segment-size: var(--vs-text-md); --vs-segment-leading: var(--vs-leading-md); }
 .vs-segment button:focus-visible { outline: var(--vs-focus-ring); outline-offset: -2px; }
 @media (hover: hover) { .vs-segment button:hover:not([aria-pressed=true]) { box-shadow: inset 0 0 0 100vmax var(--vs-hover); } }
