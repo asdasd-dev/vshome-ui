@@ -65,6 +65,25 @@ describe("нажимаемое видно в покое, без наведени
     expect(allCss()).toMatch(/@media \(pointer: coarse\) \{ \.vs-checkbox, \.vs-radio \{ padding-block: var\(--vs-space-1_5\); \} \}/);
   });
 
+  it("длинный заголовок шапки переносится на вторую строку, а не обрезается сразу", () => {
+    const body = rules(allCss()).find((r) => r.sel === ".vs-page-header__title")!.body;
+    expect(body).toMatch(/-webkit-line-clamp: 2/);
+    expect(body).not.toMatch(/white-space: nowrap/);
+  });
+
+  it("текст в поле выбора с тем же отступом слева, что в текстовом поле", () => {
+    const sheet = rules(allCss());
+    expect(sheet.find((r) => r.sel === ".vs-select__trigger")!.body).toMatch(/padding: var\(--vs-space-2\) var\(--vs-space-3\)/);
+    expect(sheet.find((r) => r.sel === ".vs-text-field")!.body).toMatch(/padding: var\(--vs-space-2\) var\(--vs-space-3\)/);
+  });
+
+  it("код набран моноширинным шрифтом системы, а не запасным Courier", () => {
+    const styles = (f: string) => require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "src", "styles", f), "utf8");
+    expect(styles("tokens.css")).toMatch(/--vs-font-mono: ui-monospace/);
+    expect(rules(styles("base.css")).find((r) => r.sel === "code, kbd, samp, pre")!.body).toMatch(/font-family: var\(--vs-font-mono\)/);
+    expect(rules(allCss()).find((r) => r.sel === ".vs-prose code")!.body).toMatch(/font-family: var\(--vs-font-mono\)/);
+  });
+
   it("заголовок строки можно показать в три строки", () => {
     const { container } = render(<List><ListRow title="Чай черный DOLCE ALBERO с бергамотом" titleLines={3} sub="Лента" /></List>);
     expect(container.querySelector(".vs-list-row__name--3")).not.toBeNull();

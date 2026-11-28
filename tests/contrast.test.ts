@@ -23,3 +23,12 @@ describe.each([["светлая", LIGHT], ["тёмная", DARK]])("контра
     expect(low).toEqual([]);
   });
 });
+
+describe.each([["светлая", LIGHT], ["тёмная", DARK]])("приглушённый текст на цветных карточках, тема %s", (_, theme) => {
+  const get = (name: string) => rgb(hex(theme, name) ?? hex(LIGHT, name)!);
+  const share80 = Number(/--vs-muted-on-tint: color-mix\(in srgb, var\(--vs-muted\) (\d+)%, var\(--vs-ink\)\)/.exec(css)?.[1] ?? 100) / 100;
+  it.each(["warn", "ok", "danger", "accent"])("%s", (tone) => {
+    const ground = mix(get(tone), get("panel"), theme.includes(`--vs-${soft(tone)}`) ? share(theme, tone) : share(LIGHT, tone));
+    expect(Number(ratio(mix(get("muted"), get("ink"), share80), ground).toFixed(2))).toBeGreaterThanOrEqual(4.5);
+  });
+});
