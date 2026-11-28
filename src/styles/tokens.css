@@ -42,6 +42,8 @@
   --vs-radius-lg: 16px;
   --vs-radius-xl: 24px;
   --vs-radius-pill: 999px;
+  --vs-pill-edge: calc(1 - pi / 4);
+  --vs-line-width: 1px;
   --vs-radius: var(--vs-radius-md);
 
   --vs-font: Manrope, system-ui, sans-serif;
@@ -88,6 +90,7 @@
   --vs-space-8: calc(32px * var(--vs-scale, 1));
   --vs-space-10: calc(40px * var(--vs-scale, 1));
   --vs-space-12: calc(48px * var(--vs-scale, 1));
+  --vs-badge-size: calc(18px * var(--vs-scale, 1));
 
   --vs-text-2xs: calc(11px * var(--vs-scale, 1)); --vs-leading-2xs: calc(14px * var(--vs-scale, 1));
   --vs-text-xs: calc(12px * var(--vs-scale, 1)); --vs-leading-xs: calc(16px * var(--vs-scale, 1));

@@ -1,4 +1,4 @@
-.vs-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: calc(18px * var(--vs-scale, 1)); height: calc(18px * var(--vs-scale, 1)); padding: 0 var(--vs-space-1_5); border-radius: var(--vs-radius-pill); font-size: var(--vs-text-2xs); line-height: var(--vs-leading-2xs); font-weight: var(--vs-weight-semibold); font-variant-numeric: tabular-nums; background: var(--vs-badge-bg); color: var(--vs-badge-fg); }
+.vs-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: var(--vs-badge-size); height: var(--vs-badge-size); padding: 0 var(--vs-space-1_5); border-radius: var(--vs-radius-pill); font-size: var(--vs-text-2xs); line-height: var(--vs-leading-2xs); font-weight: var(--vs-weight-semibold); font-variant-numeric: tabular-nums; background: var(--vs-badge-bg); color: var(--vs-badge-fg); }
 .vs-badge--accent { --vs-badge-bg: var(--vs-accent); --vs-badge-fg: var(--vs-on-accent); }
 .vs-badge--muted { --vs-badge-bg: var(--vs-chip-neutral, var(--vs-surface-2)); --vs-badge-fg: var(--vs-muted); }
 .vs-badge--ok { --vs-badge-bg: var(--vs-ok); --vs-badge-fg: var(--vs-on-accent); }
