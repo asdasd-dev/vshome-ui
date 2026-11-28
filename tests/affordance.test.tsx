@@ -44,7 +44,11 @@ describe("нажимаемое видно в покое, без наведени
   it("на сенсорном экране маленький чип и ссылка дают зону нажатия не меньше 32 px, не сдвигая текст", () => {
     const css = allCss();
     expect(css).toMatch(/@media \(pointer: coarse\) \{ \.vs-chip--sm \{ min-height: calc\(32px/);
-    expect(css).toMatch(/@media \(pointer: coarse\) \{ \.vs-link \{ padding-block: var\(--vs-space-1_5\); margin-block: calc\(-1 \* var\(--vs-space-1_5\)\); \} \}/);
+    expect(css).toMatch(/@media \(pointer: coarse\) \{ \.vs-link \{ padding-block: var\(--vs-space-2\); margin-block: calc\(-1 \* var\(--vs-space-2\)\); \} \}/);
+  });
+
+  it("поле даты и времени той же высоты, что текстовое: у внутренней строки Chrome нет своих полей", () => {
+    expect(allCss()).toMatch(/\.vs-text-field::-webkit-datetime-edit, \.vs-text-field::-webkit-datetime-edit-fields-wrapper \{ padding-block: 0; \}/);
   });
 
   it("вложенная карточка по умолчанию своего цвета, а не цвета родителя с тоном", () => {
