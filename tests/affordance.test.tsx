@@ -65,6 +65,52 @@ describe("нажимаемое видно в покое, без наведени
     expect(allCss()).toMatch(/@media \(pointer: coarse\) \{ \.vs-checkbox, \.vs-radio \{ padding-block: var\(--vs-space-1_5\); \} \}/);
   });
 
+  it("длинный заголовок шапки переносится на вторую строку, а не обрезается сразу", () => {
+    const body = rules(allCss()).find((r) => r.sel === ".vs-page-header__title")!.body;
+    expect(body).toMatch(/-webkit-line-clamp: 2/);
+    expect(body).not.toMatch(/white-space: nowrap/);
+  });
+
+  it("текст в поле выбора с тем же отступом слева, что в текстовом поле", () => {
+    const sheet = rules(allCss());
+    expect(sheet.find((r) => r.sel === ".vs-select__trigger")!.body).toMatch(/padding: var\(--vs-space-2\) var\(--vs-space-3\)/);
+    expect(sheet.find((r) => r.sel === ".vs-text-field")!.body).toMatch(/padding: var\(--vs-space-2\) var\(--vs-space-3\)/);
+  });
+
+  it("код набран моноширинным шрифтом системы, а не запасным Courier", () => {
+    const styles = (f: string) => require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "src", "styles", f), "utf8");
+    expect(styles("tokens.css")).toMatch(/--vs-font-mono: ui-monospace/);
+    expect(rules(styles("base.css")).find((r) => r.sel === "code, kbd, samp, pre")!.body).toMatch(/font-family: var\(--vs-font-mono\)/);
+    expect(rules(allCss()).find((r) => r.sel === ".vs-prose code")!.body).toMatch(/font-family: var\(--vs-font-mono\)/);
+  });
+
+  it("строка с действием справа без шеврона: он вставал между текстом и флажком", () => {
+    const { container } = render(<List><ListRow title="Купить хлеб" onClick={() => {}} action={<button type="button">✓</button>} /></List>);
+    expect(container.querySelector(".vs-list-row__go")).toBeNull();
+  });
+
+  it("тон строки окрашивает и её заголовок, а не только мету", () => {
+    const sheet = rules(allCss());
+    expect(sheet.some((r) => r.sel.startsWith(".vs-list-row--danger :is(.vs-list-row__name") && /color: var\(--vs-danger\)/.test(r.body))).toBe(true);
+    expect(sheet.some((r) => r.sel.startsWith(".vs-list-row--warn :is(.vs-list-row__name") && /color: var\(--vs-warn\)/.test(r.body))).toBe(true);
+  });
+
+  it("плитка: подпись в шапке сжимается с многоточием, серый текст на цветной плитке читается", () => {
+    const sheet = rules(allCss());
+    expect(sheet.find((r) => r.sel === ".vs-tile__aside")!.body).toMatch(/min-width: 0; overflow: hidden; text-overflow: ellipsis/);
+    expect(sheet.find((r) => r.sel === ".vs-tile--warn, .vs-tile--danger")!.body).toMatch(/--vs-muted: var\(--vs-muted-on-tint\)/);
+  });
+
+  it("на сенсорном экране маленький сегмент не ниже 32 px", () => {
+    expect(allCss()).toMatch(/@media \(pointer: coarse\) \{ \.vs-segment--sm button, \.vs-segment--sm \.vs-segment__thumb > span \{ padding-block: var\(--vs-space-1_5\); \} \}/);
+  });
+
+  it("подвал листа в киоске с теми же полями, что тело", () => {
+    const sheet = rules(allCss());
+    expect(sheet.find((r) => r.sel === ".vs-sheet__foot")!.body).toMatch(/padding: var\(--vs-sheet-foot-pad,/);
+    expect(sheet.some((r) => r.sel === ".vs-kiosk" && /--vs-sheet-foot-pad: var\(--vs-space-3\) var\(--vs-space-6\) var\(--vs-space-5\)/.test(r.body))).toBe(true);
+  });
+
   it("заголовок строки можно показать в три строки", () => {
     const { container } = render(<List><ListRow title="Чай черный DOLCE ALBERO с бергамотом" titleLines={3} sub="Лента" /></List>);
     expect(container.querySelector(".vs-list-row__name--3")).not.toBeNull();

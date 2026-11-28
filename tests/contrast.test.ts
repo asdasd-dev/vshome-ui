@@ -23,3 +23,21 @@ describe.each([["светлая", LIGHT], ["тёмная", DARK]])("контра
     expect(low).toEqual([]);
   });
 });
+
+describe.each([["светлая", LIGHT], ["тёмная", DARK]])("приглушённый текст на цветных карточках, тема %s", (_, theme) => {
+  const get = (name: string) => rgb(hex(theme, name) ?? hex(LIGHT, name)!);
+  const share80 = Number(/--vs-muted-on-tint: color-mix\(in srgb, var\(--vs-muted\) (\d+)%, var\(--vs-ink\)\)/.exec(css)?.[1] ?? 100) / 100;
+  it.each(["warn", "ok", "danger", "accent"])("%s", (tone) => {
+    const ground = mix(get(tone), get("panel"), theme.includes(`--vs-${soft(tone)}`) ? share(theme, tone) : share(LIGHT, tone));
+    expect(Number(ratio(mix(get("muted"), get("ink"), share80), ground).toFixed(2))).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe.each([["светлая", LIGHT], ["тёмная", DARK]])("рамка пустого флажка и радиокнопки видна, тема %s", (_, theme) => {
+  const get = (name: string) => rgb(hex(theme, name) ?? hex(LIGHT, name)!);
+  const p = Number(/--vs-control-line: color-mix\(in srgb, var\(--vs-muted\) (\d+)%, var\(--vs-bg\)\)/.exec(css)?.[1] ?? 0) / 100;
+  it.each(["bg", "panel", "surface-2"])("на %s не ниже 3:1", (ground) => {
+    expect(Number(ratio(mix(get("muted"), get("bg"), p), get(ground)).toFixed(2))).toBeGreaterThanOrEqual(3);
+  });
+});
+

@@ -9,7 +9,7 @@
 .vs-prose ul, .vs-prose ol { padding-left: var(--vs-space-6); }
 .vs-prose li + li { margin-top: var(--vs-space-1); }
 .vs-prose a { color: var(--vs-accent); text-underline-offset: var(--vs-space-0_5); }
-.vs-prose code { padding: 0 var(--vs-space-1); border-radius: var(--vs-radius-xs); background: var(--vs-surface-2); font-size: var(--vs-text-sm); }
+.vs-prose code { font-family: var(--vs-font-mono); padding: 0 var(--vs-space-1); border-radius: var(--vs-radius-xs); background: var(--vs-surface-2); font-size: var(--vs-text-sm); }
 .vs-prose pre { padding: var(--vs-space-3) var(--vs-space-4); border-radius: var(--vs-radius-md); background: var(--vs-surface-2); overflow-x: auto; font-size: var(--vs-text-sm); line-height: var(--vs-leading-sm); }
 .vs-prose pre code { padding: 0; background: none; font-size: inherit; }
 .vs-prose blockquote { padding-left: var(--vs-space-4); border-left: 3px solid var(--vs-line); color: var(--vs-muted); }

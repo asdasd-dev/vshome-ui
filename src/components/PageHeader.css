@@ -5,7 +5,7 @@
 .vs-page-header__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vs-space-2) var(--vs-space-3); min-width: 0; }
 .vs-page-header__lead { display: flex; flex: none; }
 .vs-page-header__titles { flex: 1 1 calc(var(--vs-space-12) * 3); min-width: 0; }
-.vs-page-header__title { margin: 0; font-size: var(--vs-text-lg); line-height: var(--vs-leading-lg); font-weight: var(--vs-weight-semibold); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vs-page-header__title { margin: 0; font-size: var(--vs-text-lg); line-height: var(--vs-leading-lg); font-weight: var(--vs-weight-semibold); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
 .vs-page-header__sub { margin: 0; font-size: var(--vs-text-sm); line-height: var(--vs-leading-sm); color: var(--vs-page-header-sub); }
 .vs-page-header__actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: var(--vs-space-2); max-width: 100%; }
 .vs-page-header__extra { min-width: 0; }
