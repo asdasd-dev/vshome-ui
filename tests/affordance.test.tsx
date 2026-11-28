@@ -123,13 +123,21 @@ describe("нажимаемое видно в покое, без наведени
     expect(rules(css).find((r) => r.sel === ".vs-link--muted")!.body).toMatch(/text-decoration: underline/);
   });
 
-  it("ссылка-блок без подчёркивания в покое, подчёркивается только при наведении", () => {
+  it("ссылка-блок — как нажимаемая строка: без подчёркивания, подложка при наведении и нажатии, текст не у края подложки", () => {
     const { container } = render(<Link href="#/x" block tone="muted"><span>Заголовок</span><span>Подпись</span></Link>);
     expect(container.querySelector("a")!.className).toContain("vs-link--block");
     const css = allCss();
     const at = (sel: string) => css.indexOf(sel);
-    expect(rules(css).find((r) => r.sel === ".vs-link.vs-link--block")!.body).toMatch(/text-decoration: none/);
+    const block = rules(css).find((r) => r.sel === ".vs-link.vs-link--block")!.body;
+    expect(block).toMatch(/text-decoration: none/);
+    expect(block).toMatch(/padding: var\(--vs-space-1_5\) var\(--vs-space-2\)/);
+    expect(block).toMatch(/margin: calc\(-1 \* var\(--vs-space-1_5\)\) calc\(-1 \* var\(--vs-space-2\)\)/);
     expect(at(".vs-link.vs-link--block")).toBeGreaterThan(at("@media (hover: none) { .vs-link {"));
-    expect(at(".vs-link.vs-link--block")).toBeLessThan(at(".vs-link--underline-hover:hover"));
+    const hover = rules(css).find((r) => r.sel === ".vs-link.vs-link--block:hover")!.body;
+    expect(hover).toMatch(/text-decoration: none/);
+    expect(hover).toMatch(/box-shadow: inset 0 0 0 100vmax var\(--vs-hover\)/);
+    expect(at(".vs-link.vs-link--block:hover")).toBeGreaterThan(at(".vs-link--underline-hover:hover"));
+    expect(css).toMatch(/@media \(hover: hover\) \{ \.vs-link\.vs-link--block:hover \{/);
+    expect(rules(css).find((r) => r.sel === ".vs-link.vs-link--block:active")!.body).toMatch(/box-shadow: inset 0 0 0 100vmax var\(--vs-press\)/);
   });
 });
