@@ -38,7 +38,8 @@ async function must(sh, cmd, cwd) {
   return r.out;
 }
 
-const tail = (s, n = 40) => s.split("\n").slice(-n).join("\n");
+const plain = (s) => s.replace(/\u001b\[[0-9;?]*[A-Za-z]/g, "");
+const tail = (s, n = 40) => plain(s).split("\n").slice(-n).join("\n");
 
 async function run(sh, cmd, cwd) {
   const r = await sh(cmd, cwd);
@@ -186,7 +187,7 @@ export function summary(tag, { rollout, green, red, unclosed }) {
 
 function shReal(cmd, cwd) {
   return new Promise((resolve) => {
-    const p = spawn("bash", ["-lc", cmd], { cwd });
+    const p = spawn("bash", ["-lc", cmd], { cwd, env: { ...process.env, NO_COLOR: "1", FORCE_COLOR: "0" } });
     let out = "";
     p.stdout.on("data", (d) => { out += d; });
     p.stderr.on("data", (d) => { out += d; });
