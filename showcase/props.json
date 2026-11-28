@@ -2125,7 +2125,7 @@
         "name": "chevron",
         "type": "boolean",
         "required": false,
-        "default": "Boolean(onClick || href != null)",
+        "default": "Boolean(onClick || href != null) && action == null",
         "deprecated": false
       },
       {
@@ -3331,6 +3331,13 @@
         "type": "boolean",
         "required": false,
         "default": null,
+        "deprecated": false
+      },
+      {
+        "name": "headTone",
+        "type": "\"title\" | \"meta\"",
+        "required": false,
+        "default": "\"title\"",
         "deprecated": false
       }
     ],

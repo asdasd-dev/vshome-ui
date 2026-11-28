@@ -96,3 +96,34 @@ describe("прокручиваемая плитка", () => {
     expect(allCss()).toMatch(/\.vs-tile__body--scroll > \* \{[^}]*flex-shrink: 0/);
   });
 });
+
+describe("Excerpt по целым строкам", () => {
+  const box = (height: number) => {
+    const proto = Element.prototype;
+    const ch = Object.getOwnPropertyDescriptor(proto, "clientHeight")!, sh = Object.getOwnPropertyDescriptor(proto, "scrollHeight")!;
+    Object.defineProperty(proto, "clientHeight", { configurable: true, get() { return this.classList.contains("vs-excerpt") ? height : this.classList.contains("vs-excerpt__text") ? Math.min(height, 24 * 2) : 0; } });
+    Object.defineProperty(proto, "scrollHeight", { configurable: true, get() { return this.classList.contains("vs-excerpt__text") || this.classList.contains("vs-excerpt") ? 24 * 5 : 0; } });
+    const gcs = window.getComputedStyle;
+    window.getComputedStyle = ((el: Element) => Object.assign(gcs(el), { lineHeight: "24px" })) as typeof window.getComputedStyle;
+    return () => { Object.defineProperty(proto, "clientHeight", ch); Object.defineProperty(proto, "scrollHeight", sh); window.getComputedStyle = gcs; };
+  };
+
+  it("показывает столько строк, сколько влезает целиком, и открывается полностью", () => {
+    const restore = box(60);
+    try {
+      const { container } = render(<Excerpt title="Встреча">{"длинное описание встречи\nещё\nещё\nещё\nещё"}</Excerpt>);
+      const text = container.querySelector(".vs-excerpt__text") as HTMLElement;
+      expect(text.style.webkitLineClamp).toBe("2");
+      expect(text.hidden).toBe(false);
+      expect(container.querySelector(".vs-excerpt")!.getAttribute("role")).toBe("button");
+    } finally { restore(); }
+  });
+
+  it("не показывает полоску строки, если не влезает ни одной", () => {
+    const restore = box(10);
+    try {
+      const { container } = render(<Excerpt title="Встреча">описание</Excerpt>);
+      expect((container.querySelector(".vs-excerpt__text") as HTMLElement).hidden).toBe(true);
+    } finally { restore(); }
+  });
+});

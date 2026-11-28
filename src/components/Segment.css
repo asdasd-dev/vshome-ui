@@ -22,3 +22,4 @@
 .vs-segment--soft .vs-segment__thumb > span { padding: var(--vs-space-2) var(--vs-space-5); }
 .vs-segment--sm .vs-segment__thumb > span { padding: var(--vs-space-1) var(--vs-space-3); font-size: var(--vs-text-sm); line-height: var(--vs-leading-sm); }
 .vs-segment--soft.vs-segment--thumb button { font-weight: var(--vs-weight-semibold); }
+@media (pointer: coarse) { .vs-segment--sm button, .vs-segment--sm .vs-segment__thumb > span { padding-block: var(--vs-space-1_5); } }

@@ -200,3 +200,21 @@ describe.each([["комп", false], ["телефон", true]])("Sheet (%s): уд
     expect(document.activeElement).toBe(input);
   });
 });
+
+describe("шапка листа", () => {
+  it("по умолчанию — заголовок; подпись-мета (дата, источник) — headTone=meta", () => {
+    const { rerender } = render(<Sheet open onRequestClose={() => {}} head="Переключить VPN">тело</Sheet>);
+    expect(document.querySelector(".vs-sheet__head")!.className).toContain("vs-sheet__head--title");
+    rerender(<Sheet open onRequestClose={() => {}} head="Ведомости · сегодня 14:33" headTone="meta">тело</Sheet>);
+    expect(document.querySelector(".vs-sheet__head")!.className).toContain("vs-sheet__head--meta");
+  });
+
+  it("при прокрутке тела под шапкой появляется черта", () => {
+    render(<Sheet open onRequestClose={() => {}} head="Задача">тело</Sheet>);
+    const body = document.querySelector(".vs-sheet__body") as HTMLElement;
+    expect(document.querySelector(".vs-sheet__head")!.className).not.toContain("vs-sheet__head--scrolled");
+    body.scrollTop = 40;
+    fireEvent.scroll(body);
+    expect(document.querySelector(".vs-sheet__head")!.className).toContain("vs-sheet__head--scrolled");
+  });
+});

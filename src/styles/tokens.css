@@ -16,6 +16,7 @@
   --vs-accent-soft: color-mix(in srgb, var(--vs-accent) 22%, var(--vs-surface-2));
   --vs-muted-soft: var(--vs-surface-2);
   --vs-muted-on-tint: color-mix(in srgb, var(--vs-muted) 80%, var(--vs-ink));
+  --vs-control-line: color-mix(in srgb, var(--vs-muted) 80%, var(--vs-bg));
   --vs-font-mono: ui-monospace, "SF Mono", "Roboto Mono", "Noto Sans Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
   --vs-accent-tint: color-mix(in srgb, var(--vs-accent) 14%, transparent);
   --vs-accent-fill: color-mix(in srgb, var(--vs-accent) 35%, var(--vs-surface-2));

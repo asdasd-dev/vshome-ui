@@ -74,7 +74,7 @@ export type ListRowProps = {
   tone?: "default" | "warn" | "danger" | "muted"; onClick?: () => void; href?: string; align?: "baseline" | "center"; selected?: boolean; chevron?: boolean; className?: string;
 };
 
-export function ListRow({ title, titleLines = 1, sub, subTone = "muted", subLines = 1, meta, lead, action, tone = "default", onClick, href, align = "baseline", selected, chevron = Boolean(onClick || href != null), className }: ListRowProps) {
+export function ListRow({ title, titleLines = 1, sub, subTone = "muted", subLines = 1, meta, lead, action, tone = "default", onClick, href, align = "baseline", selected, chevron = Boolean(onClick || href != null) && action == null, className }: ListRowProps) {
   const current = selected ? { "aria-current": "true" as const } : {};
   const inner = (
     <>

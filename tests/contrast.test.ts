@@ -32,3 +32,12 @@ describe.each([["светлая", LIGHT], ["тёмная", DARK]])("приглу
     expect(Number(ratio(mix(get("muted"), get("ink"), share80), ground).toFixed(2))).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe.each([["светлая", LIGHT], ["тёмная", DARK]])("рамка пустого флажка и радиокнопки видна, тема %s", (_, theme) => {
+  const get = (name: string) => rgb(hex(theme, name) ?? hex(LIGHT, name)!);
+  const p = Number(/--vs-control-line: color-mix\(in srgb, var\(--vs-muted\) (\d+)%, var\(--vs-bg\)\)/.exec(css)?.[1] ?? 0) / 100;
+  it.each(["bg", "panel", "surface-2"])("на %s не ниже 3:1", (ground) => {
+    expect(Number(ratio(mix(get("muted"), get("bg"), p), get(ground)).toFixed(2))).toBeGreaterThanOrEqual(3);
+  });
+});
+

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactNode, type TouchEvent, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Drawer } from "@base-ui/react/drawer";
 import { cx } from "../utils/cx";
@@ -32,6 +32,7 @@ export type SheetProps = {
   className?: string;
   /** на телефоне — по высоте содержимого, а не во весь экран */
   fit?: boolean;
+  headTone?: "title" | "meta";
 };
 
 const FOCUSABLE = "a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])";
@@ -62,11 +63,12 @@ function trapSheetTab(e: KeyboardEvent<HTMLElement>, container: HTMLElement | nu
   }
 }
 
-export function Sheet({ open, onRequestClose, head, actions, footer, children, scrollKey, className, fit }: SheetProps) {
+export function Sheet({ open, onRequestClose, head, actions, footer, children, scrollKey, className, fit, headTone = "title" }: SheetProps) {
   const mobile = useMediaQuery(SHEET_MOBILE);
   const body = useRef<HTMLDivElement>(null);
   const popup = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [scrollKey]);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => { if (body.current) body.current.scrollTop = 0; setScrolled(false); }, [scrollKey]);
   const inFlight = useRef(false);
   const lastResult = useRef<boolean | void>(undefined);
   const latest = useRef(onRequestClose);
@@ -86,14 +88,14 @@ export function Sheet({ open, onRequestClose, head, actions, footer, children, s
   const Parts = mobile ? Drawer : Dialog;
   const frame = (
     <>
-      <header className="vs-sheet__head">
+      <header className={cx("vs-sheet__head", `vs-sheet__head--${headTone}`, scrolled && "vs-sheet__head--scrolled")}>
         <Parts.Title className="vs-sheet__title">{head}</Parts.Title>
         <span className="vs-sheet__actions">
           {actions}
           <Parts.Close className="vs-sheet__close" aria-label="Закрыть"><Icon name="close" size="md" /></Parts.Close>
         </span>
       </header>
-      <div ref={body} className="vs-sheet__body">{children}</div>
+      <div ref={body} className="vs-sheet__body" onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}>{children}</div>
       {footer != null && <footer className="vs-sheet__foot">{footer}</footer>}
     </>
   );
