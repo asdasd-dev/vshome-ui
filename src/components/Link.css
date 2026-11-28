@@ -11,4 +11,4 @@
 @media (hover: hover) { .vs-link.vs-link--block:hover { text-decoration: none; box-shadow: inset 0 0 0 100vmax var(--vs-hover); } }
 .vs-link.vs-link--block:active { box-shadow: inset 0 0 0 100vmax var(--vs-press); }
 .vs-link:disabled { color: var(--vs-muted); opacity: .6; cursor: not-allowed; text-decoration: none; }
-@media (pointer: coarse) { .vs-link { padding-block: var(--vs-space-1_5); margin-block: calc(-1 * var(--vs-space-1_5)); } }
+@media (pointer: coarse) { .vs-link { padding-block: var(--vs-space-2); margin-block: calc(-1 * var(--vs-space-2)); } }

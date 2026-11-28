@@ -64,3 +64,7 @@
 ## Связанные
 
 [Select](#/c/Select) · [Checkbox](#/c/Checkbox) · [Slider](#/c/Slider) · [Button](#/c/Button)
+
+## Новое в 0.74
+
+- Поле `type="date"`, `"time"` и `"datetime-local"` той же высоты, что текстовое: у внутренней строки даты Chrome убраны свои поля в 1 px.

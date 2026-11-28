@@ -5,6 +5,7 @@
 .vs-field__error { color: var(--vs-danger); }
 .vs-text-field { flex: 1; min-width: 0; min-height: calc(40px * var(--vs-scale, 1)); padding: var(--vs-space-2) var(--vs-space-3); border: 1px solid var(--vs-line); border-radius: var(--vs-radius-sm); background: var(--vs-bg); color: var(--vs-ink); font: inherit; font-size: var(--vs-text-md); line-height: var(--vs-leading-md); }
 .vs-text-field::placeholder { color: var(--vs-muted); }
+.vs-text-field::-webkit-datetime-edit, .vs-text-field::-webkit-datetime-edit-fields-wrapper { padding-block: 0; }
 .vs-text-field:focus-visible { outline: var(--vs-focus-ring); outline-offset: -1px; border-color: transparent; }
 .vs-text-field[aria-invalid="true"] { border-color: var(--vs-danger); }
 .vs-text-field:disabled { opacity: .5; cursor: not-allowed; }
