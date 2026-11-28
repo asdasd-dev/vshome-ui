@@ -98,6 +98,19 @@ describe("fanout", () => {
     expect(lenta.some((c) => c.includes("git push -q -u github T-302-ui-v0.2.0"))).toBe(true);
     expect(lenta.some((c) => c.includes("gh pr merge"))).toBe(false);
   });
+  it("лог в задаче на починку без цветовых кодов терминала", async () => {
+    const f = fakes({ red: ["lenta-tracker"] });
+    const sh = async (cmd: string, cwd: string) => cmd === "npm test" && cwd.includes("/lenta-tracker-ui-")
+      ? { code: 1, out: "\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m Board.test.tsx\n\u001b[31mexpected 1 got 2\u001b[39m" }
+      : f.sh(cmd, cwd);
+    await fanout({ tag: "v0.2.0", consumers: [consumer("lenta-tracker")], ...f, sh });
+    const fix = f.tasks.find((a) => a[0] === "create" && a.join(" ").includes("не собирается"))!;
+    const body = fix[fix.indexOf("--body") + 1]!;
+    expect(body).toContain(" FAIL  Board.test.tsx");
+    expect(body).toContain("expected 1 got 2");
+    expect(body).not.toMatch(/\u001b\[/);
+  });
+
   it("похожая задача раскатки — повтор с --not-duplicate-of", async () => {
     const f = fakes({ dupFirst: true });
     await fanout({ tag: "v0.2.1", consumers: [consumer("personalai")], ...f });
