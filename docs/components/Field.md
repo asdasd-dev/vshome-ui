@@ -14,6 +14,7 @@
 - Выбор из готового списка — [Select](#/c/Select).
 - Число в диапазоне, которое удобнее тянуть, — [Slider](#/c/Slider).
 - Да/нет — [Checkbox](#/c/Checkbox) или [Switch](#/c/Switch).
+- Выбор файла — [FileField](#/c/FileField), а не `<input type="file">` внутри `Field`.
 
 ## Анатомия
 

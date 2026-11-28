@@ -1,0 +1,16 @@
+.vs-file-field { position: relative; flex: 1; display: flex; align-items: center; gap: var(--vs-space-2); min-width: 0; min-height: calc(40px * var(--vs-scale, 1)); padding: var(--vs-space-2) var(--vs-space-3); border: 1px dashed var(--vs-control-line); border-radius: var(--vs-radius-sm); background: var(--vs-bg); color: var(--vs-ink); font-size: var(--vs-text-md); line-height: var(--vs-leading-md); cursor: pointer; }
+.vs-file-field--filled { border-style: solid; border-color: var(--vs-line); }
+.vs-file-field__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.vs-file-field__icon { flex: none; color: var(--vs-muted); }
+.vs-file-field__cta { flex: none; color: var(--vs-accent); font-weight: var(--vs-weight-medium); }
+.vs-file-field__drop { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--vs-muted); }
+.vs-file-field__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-file-field__size { flex: none; color: var(--vs-muted); }
+.vs-file-field__clear { --vs-ghost-bg: transparent; position: relative; flex: none; margin-block: calc(-1 * var(--vs-space-1)); margin-inline: auto calc(-1 * var(--vs-space-2)); }
+.vs-file-field:has(.vs-file-field__input:focus-visible) { outline: var(--vs-focus-ring); outline-offset: -1px; border-color: transparent; }
+@media (hover: hover) { .vs-file-field:not(.vs-file-field--disabled):hover { box-shadow: inset 0 0 0 100vmax var(--vs-hover); } }
+@media (hover: none) { .vs-file-field__drop { display: none; } }
+.vs-file-field--over { border-style: solid; border-color: var(--vs-accent); box-shadow: inset 0 0 0 100vmax var(--vs-hover); }
+.vs-file-field--invalid { border-color: var(--vs-danger); }
+.vs-file-field--disabled { opacity: .5; cursor: not-allowed; }
+.vs-file-field--disabled .vs-file-field__input { cursor: not-allowed; }

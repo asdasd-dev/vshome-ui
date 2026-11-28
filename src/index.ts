@@ -13,6 +13,7 @@ export { Badge, type BadgeProps } from "./components/Badge";
 export { Tag, type TagProps } from "./components/Tag";
 export { Link, type LinkProps } from "./components/Link";
 export { Field, TextField, TextArea, type FieldProps, type FieldControlProps, type TextFieldProps, type TextAreaProps } from "./components/Field";
+export { FileField, type FileFieldProps } from "./components/FileField";
 export { Checkbox, RadioGroup, type CheckboxProps, type RadioGroupProps } from "./components/Checkbox";
 export { Spinner, type SpinnerProps } from "./components/Spinner";
 export { Icon, type IconProps } from "./components/Icon";
