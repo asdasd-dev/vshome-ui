@@ -1,9 +1,12 @@
 .vs-artwork { flex: none; aspect-ratio: 1; border-radius: var(--vs-radius-md); object-fit: cover; }
+.vs-artwork--xs { width: calc(24px * var(--vs-scale, 1)); border-radius: var(--vs-radius-xs); }
 .vs-artwork--sm { width: calc(44px * var(--vs-scale, 1)); }
 .vs-artwork--md { width: calc(56px * var(--vs-scale, 1)); }
 .vs-artwork--lg { width: calc(var(--vs-space-12) * 2); }
 .vs-artwork--fallback { display: inline-flex; align-items: center; justify-content: center; background: var(--vs-surface-2); color: var(--vs-muted); font-size: var(--vs-text-xl); }
 .vs-artwork--lg.vs-artwork--fallback { font-size: var(--vs-text-3xl); }
+.vs-artwork--xs.vs-artwork--fallback { font-size: var(--vs-text-xs); }
+.vs-artwork--circle { border-radius: var(--vs-radius-pill); outline: var(--vs-line-width) solid var(--vs-line); outline-offset: calc(-1 * var(--vs-line-width)); }
 .vs-artwork--fill { width: 100%; }
 .vs-artwork--contain { object-fit: contain; }
 .vs-artwork--backdrop-accent { background: var(--vs-accent-soft, var(--vs-surface-2)); }

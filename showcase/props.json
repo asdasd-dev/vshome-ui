@@ -465,6 +465,13 @@
         "deprecated": false
       },
       {
+        "name": "iconAlign",
+        "type": "\"center\" | \"start\"",
+        "required": false,
+        "default": "\"center\"",
+        "deprecated": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -1882,9 +1889,16 @@
       },
       {
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | \"fill\"",
+        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"fill\"",
         "required": false,
         "default": "\"md\"",
+        "deprecated": false
+      },
+      {
+        "name": "shape",
+        "type": "\"square\" | \"circle\"",
+        "required": false,
+        "default": "\"square\"",
         "deprecated": false
       },
       {
@@ -1899,6 +1913,40 @@
         "type": "Tone",
         "required": false,
         "default": null,
+        "deprecated": false
+      },
+      {
+        "name": "loading",
+        "type": "\"lazy\" | \"eager\"",
+        "required": false,
+        "default": "\"lazy\"",
+        "deprecated": false
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "deprecated": false
+      }
+    ],
+    "inherits": null
+  },
+  "MediaGrid": {
+    "file": "src/components/MediaGrid.tsx",
+    "props": [
+      {
+        "name": "items",
+        "type": "MediaGridItem[]",
+        "required": true,
+        "default": null,
+        "deprecated": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": "4",
         "deprecated": false
       },
       {

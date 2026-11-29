@@ -4,6 +4,7 @@
 .vs-link--danger { --vs-link-fg: var(--vs-danger); }
 .vs-link--underline-always { text-decoration: underline; text-underline-offset: var(--vs-space-0_5); }
 .vs-link__external { align-self: center; }
+.vs-link--icon-start > .vs-link__external { align-self: flex-start; margin-top: var(--vs-space-1); }
 .vs-link:focus-visible { outline: var(--vs-focus-ring); outline-offset: 2px; border-radius: var(--vs-radius-xs); }
 @media (hover: none) { .vs-link { text-decoration: underline; text-underline-offset: var(--vs-space-0_5); } }
 .vs-link.vs-link--block { text-decoration: none; padding: var(--vs-space-1_5) var(--vs-space-2); margin: calc(-1 * var(--vs-space-1_5)) calc(-1 * var(--vs-space-2)); border-radius: var(--vs-radius-sm); }
