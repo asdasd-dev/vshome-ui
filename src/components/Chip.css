@@ -1,9 +1,11 @@
-.vs-chip { display: inline-flex; align-items: center; gap: var(--vs-space-1_5); text-decoration: none; border: 1px solid var(--vs-line); background: transparent; color: var(--vs-muted); border-radius: var(--vs-radius-pill); padding: var(--vs-space-1) var(--vs-space-3); font: inherit; font-size: var(--vs-chip-size, inherit); line-height: var(--vs-chip-leading, inherit); white-space: nowrap; cursor: pointer; }
+.vs-chip { --vs-chip-inner: calc(1lh + 2 * var(--vs-space-1)); --vs-chip-icon-height: 1em; display: inline-flex; align-items: center; gap: var(--vs-space-1_5); text-decoration: none; border: var(--vs-line-width) solid var(--vs-line); background: transparent; color: var(--vs-muted); border-radius: var(--vs-radius-pill); padding: var(--vs-space-1) var(--vs-space-3); font: inherit; font-size: var(--vs-chip-size, inherit); line-height: var(--vs-chip-leading, inherit); white-space: nowrap; cursor: pointer; }
 .vs-chip:active { box-shadow: inset 0 0 0 100vmax var(--vs-press); }
 .vs-chip[aria-pressed="true"] { border-color: var(--vs-accent); color: var(--vs-accent); background: var(--vs-accent-tint); }
 .vs-kiosk { --vs-chip-size: var(--vs-text-md); --vs-chip-leading: var(--vs-leading-md); }
 .vs-chip:focus-visible { outline: var(--vs-focus-ring); outline-offset: 2px; }
-.vs-chip--sm { padding: 0 var(--vs-space-2); font-size: var(--vs-text-xs); line-height: var(--vs-leading-xs); }
+.vs-chip--sm { --vs-chip-inner: 1lh; padding: 0 var(--vs-space-2); font-size: var(--vs-text-xs); line-height: var(--vs-leading-xs); }
+.vs-chip--count { padding-right: max(var(--vs-space-1), calc((var(--vs-chip-inner) - var(--vs-badge-size)) / 2)); }
+.vs-chip--external { padding-right: max(var(--vs-space-1), calc((var(--vs-chip-inner) - var(--vs-chip-icon-height)) / 2)); }
 .vs-chip:disabled { opacity: .5; cursor: not-allowed; }
 a.vs-chip[aria-current="page"] { border-color: var(--vs-accent); color: var(--vs-accent); background: var(--vs-accent-tint); }
 .vs-chip-group { display: flex; flex-wrap: wrap; gap: var(--vs-space-2); min-width: 0; }
@@ -14,4 +16,4 @@ a.vs-chip[aria-current="page"] { border-color: var(--vs-accent); color: var(--vs
 .vs-chip-group--fade-start { --vs-chip-fade-start: var(--vs-space-6); }
 .vs-chip-group--fade-end { --vs-chip-fade-end: var(--vs-space-6); }
 .vs-chip-group--fade-start, .vs-chip-group--fade-end { mask-image: linear-gradient(to right, transparent 0, var(--vs-ink) var(--vs-chip-fade-start, 0%), var(--vs-ink) calc(100% - var(--vs-chip-fade-end, 0%)), transparent 100%); }
-@media (pointer: coarse) { .vs-chip--sm { min-height: calc(32px * var(--vs-scale, 1)); } }
+@media (pointer: coarse) { .vs-chip--sm { min-height: calc(32px * var(--vs-scale, 1)); --vs-chip-inner: calc(calc(32px * var(--vs-scale, 1)) - 2 * var(--vs-line-width)); } }

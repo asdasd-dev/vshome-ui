@@ -10,7 +10,7 @@ export type ChipProps = {
 };
 
 export function Chip({ children, pressed, onClick, href, size = "md", disabled, count, external, title, className }: ChipProps) {
-  const cls = cx("vs-chip", size === "sm" && "vs-chip--sm", className);
+  const cls = cx("vs-chip", size === "sm" && "vs-chip--sm", external && href != null ? "vs-chip--external" : count != null && "vs-chip--count", className);
   const inner = <>{children}{count != null && <Badge tone={pressed ? "accent" : "muted"}>{count}</Badge>}</>;
   if (href != null) return <a className={cls} href={href} title={title} aria-current={pressed ? "page" : undefined} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{inner}{external && <Icon name="external" size="em" />}</a>;
   return (

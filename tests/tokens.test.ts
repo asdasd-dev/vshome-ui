@@ -94,7 +94,7 @@ describe("Button в киоске", () => {
   });
   it("sm: ниже и мельче, высота 32", () => {
     expect(css()).toMatch(/\.vs-button--sm \{[^}]*--vs-button-h: calc\(32px \* var\(--vs-scale, 1\)\)[^}]*--vs-button-size: var\(--vs-text-sm\)/);
-    expect(kiosk()).toContain("--vs-button-sm-px: var(--vs-space-4)");
+    expect(kiosk()).toContain("--vs-button-sm-px: var(--vs-space-3)");
   });
 });
 
