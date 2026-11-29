@@ -204,10 +204,37 @@ describe("fanout", () => {
     expect(f.tasks.some((a) => a[0] === "close")).toBe(false);
     expect(summary("v0.2.0", r)).toContain("задача раскатки не закрыта");
   });
+  it("мёрж первых сайтов не закрывает раскатку: задача многоэтапная до первого PR", async () => {
+    const f = fakes();
+    let before = 0;
+    const sh = async (cmd: string, cwd: string) => {
+      if (cmd.startsWith("gh pr create") && !before) before = f.tasks.length;
+      return f.sh(cmd, cwd);
+    };
+    await fanout({ tag: "v0.2.0", consumers: [consumer("one"), consumer("two")], ...f, sh });
+    const on = f.tasks.findIndex((a) => a.join(" ") === "multi-stage --id T-301 --source fanout --value on");
+    expect(on).toBeGreaterThan(-1);
+    expect(on).toBeLessThan(before);
+    expect(f.tasks.some((a) => a.includes("off"))).toBe(false);
+  });
+  it("мёрж не удался: признак снят, чтобы последний PR сам закрыл раскатку", async () => {
+    const f = fakes({ failCmd: ["node "] });
+    await fanout({ tag: "v0.2.0", consumers: [consumer("one"), consumer("two")], ...f });
+    expect(f.tasks.at(-1)).toEqual(["multi-stage", "--id", "T-301", "--source", "fanout", "--value", "off"]);
+  });
+  it("признак поставить не удалось — раскатка идёт дальше, сбой виден в логе", async () => {
+    const f = fakes();
+    const lines: string[] = [];
+    const task = async (args: string[]) => args[0] === "multi-stage" ? { code: 1, out: "personalai 503" } : f.task(args);
+    const r = await fanout({ tag: "v0.2.0", consumers: [consumer("one")], ...f, task, log: (l: string) => { lines.push(l); } });
+    expect(r.green).toEqual(["one"]);
+    expect(lines.join("\n")).toContain("personalai 503");
+  });
   it("закрытие задачи не удалось во всех попытках: в сводке «не закрыта»", async () => {
     const f = fakes({ failClose: true });
     const r = await fanout({ tag: "v0.2.0", consumers: [consumer("personalai")], ...f });
     expect(f.tasks.filter((a) => a[0] === "close")).toHaveLength(3);
+    expect(f.tasks.at(-1)).toEqual(["multi-stage", "--id", "T-301", "--source", "fanout", "--value", "off"]);
     expect(summary("v0.2.0", r)).toContain("не закрыта");
   });
   it("после install нет изменений: сайт уже на теге, без коммита, push и PR", async () => {

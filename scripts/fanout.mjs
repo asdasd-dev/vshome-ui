@@ -32,6 +32,11 @@ async function createTask(task, args, fixPrefix) {
   return taskId(r.out);
 }
 
+async function multiStage(task, key, value, log) {
+  const r = await task(["multi-stage", "--id", key, "--source", SOURCE, "--value", value]);
+  if (r.code !== 0) log(`${key}: multi-stage ${value} — ${r.out.slice(0, 300)}`);
+}
+
 async function must(sh, cmd, cwd) {
   const r = await sh(cmd, cwd);
   if (r.code !== 0) throw new Error(`${cmd} (${cwd}): ${r.out.slice(-500)}`);
@@ -142,6 +147,7 @@ export async function fanout({ tag, consumers, sh, task, log = console.log, dela
     "--title", `UI ${tag} → сайты`,
     "--body", `Где: релиз @vshome/ui ${tag}.\nДоказательство: тег ${tag} в asdasd-dev/vshome-ui.\nЧем грозит: —\nЧто предлагаю: раскатка по ${consumers.map((c) => c.name).join(", ")}; зелёные мёржатся автоматически.`,
   ]);
+  await multiStage(task, rollout, "on", log);
   const green = [];
   const red = [];
   const results = new Array(consumers.length);
@@ -173,7 +179,10 @@ export async function fanout({ tag, consumers, sh, task, log = console.log, dela
       if (!closed && i < 2) await delay(5000);
     }
   }
-  if (!closed) result.unclosed = true;
+  if (!closed) {
+    result.unclosed = true;
+    await multiStage(task, rollout, "off", log);
+  }
   return result;
 }
 
