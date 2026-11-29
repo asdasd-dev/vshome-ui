@@ -8,6 +8,7 @@ const pack = (color: string) => `data:image/svg+xml,${encodeURIComponent(`<svg x
 export const meta: StoryFile["meta"] = { title: "Artwork", group: "Текст и медиа", components: ["Artwork"], doc: "Artwork" };
 
 export const stories: StoryFile["stories"] = [
+  { name: "Аватар", render: () => <Cluster gap="4" align="center"><Artwork shape="circle" size="xs" src={cover("#b9a88f")} /><Artwork shape="circle" size="sm" src={cover("#ffffff")} /><Artwork shape="circle" size="sm" fallback="А" /></Cluster> },
   { name: "Размеры", render: () => <Cluster gap="4" align="center"><Artwork src={cover("#b9a88f")} size="sm" /><Artwork src={cover("#7a8fb9")} /><Artwork src={cover("#8fb99a")} size="lg" /></Cluster> },
   {
     name: "Заглушка",

@@ -21,6 +21,7 @@
   --vs-accent-tint: color-mix(in srgb, var(--vs-accent) 14%, transparent);
   --vs-accent-fill: color-mix(in srgb, var(--vs-accent) 35%, var(--vs-surface-2));
   --vs-knob: #ffffff; --vs-knob-shadow: 0 1px 2px rgb(0 0 0 / .3);
+  --vs-media-badge: rgb(0 0 0 / .65); --vs-on-media: #ffffff; --vs-media-ring: rgb(255 255 255 / .35);
   --vs-scrim: rgb(0 0 0 / .4); --vs-scrim-blur: 8px;
   --vs-shadow-popover: 0 6px 24px rgb(0 0 0 / .18);
   --vs-shadow-card: 0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .06);

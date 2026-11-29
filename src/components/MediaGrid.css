@@ -1,0 +1,16 @@
+.vs-media-grid { display: grid; gap: var(--vs-space-1); min-width: 0; }
+.vs-media-grid--1 { justify-items: start; }
+.vs-media-grid--2, .vs-media-grid--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vs-media-grid--3:not(.vs-media-grid--pairs) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vs-media-grid__item { position: relative; display: block; min-width: 0; max-width: 100%; padding: 0; border: 0; background: var(--vs-surface-2); border-radius: var(--vs-radius-md); overflow: hidden; color: inherit; font: inherit; text-decoration: none; }
+a.vs-media-grid__item, button.vs-media-grid__item { cursor: pointer; }
+.vs-media-grid__item::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: var(--vs-line-width) solid var(--vs-line); pointer-events: none; }
+a.vs-media-grid__item:active::after, button.vs-media-grid__item:active::after { background: var(--vs-press); }
+@media (hover: hover) { a.vs-media-grid__item:hover::after, button.vs-media-grid__item:hover::after { background: var(--vs-hover); } }
+.vs-media-grid__item:focus-visible { outline: var(--vs-focus-ring); outline-offset: 2px; }
+.vs-media-grid__item img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: top; }
+.vs-media-grid--1 .vs-media-grid__item img { width: auto; max-width: 100%; aspect-ratio: auto; max-height: calc(300px * var(--vs-scale, 1)); }
+.vs-media-grid__play, .vs-media-grid__more, .vs-media-grid__time { position: absolute; display: flex; align-items: center; justify-content: center; background: var(--vs-media-badge); color: var(--vs-on-media); line-height: 1; }
+.vs-media-grid__play, .vs-media-grid__more { inset: 0; margin: auto; width: calc(44px * var(--vs-scale, 1)); height: calc(44px * var(--vs-scale, 1)); border-radius: var(--vs-radius-pill); border: var(--vs-line-width) solid var(--vs-media-ring); box-sizing: border-box; }
+.vs-media-grid__more { font-weight: var(--vs-weight-semibold); }
+.vs-media-grid__time { right: var(--vs-space-2); bottom: var(--vs-space-2); padding: var(--vs-space-1) var(--vs-space-1_5); border-radius: var(--vs-radius-xs); font-size: var(--vs-text-xs); font-variant-numeric: tabular-nums; }

@@ -19,6 +19,7 @@
 @import "./components/Layout.css";
 @import "./components/Clock.css";
 @import "./components/Artwork.css";
+@import "./components/MediaGrid.css";
 @import "./components/Excerpt.css";
 @import "./components/Frame.css";
 @import "./components/ControlList.css";
